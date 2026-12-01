@@ -224,7 +224,14 @@ else:
         step=0.01,
         format="%.2f"
     )
-
+    limit_price = st.number_input(
+        "Limit price per contract ($)",
+        min_value=0.01,
+        max_value=0.99,
+        value=min(0.99, max(0.01, round(estimated_price, 2))),
+        step=0.01,
+        format="%.2f"
+    )
     quantity = st.number_input(
         "Number of contracts",
         min_value=1,
