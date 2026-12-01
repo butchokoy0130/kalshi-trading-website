@@ -255,7 +255,7 @@ else:
         "Preview only. No real order is submitted. "
         "Actual execution price may differ."
     )
-    )
+    
 
 st.subheader("Orderbook Inspector")
 if not ranked.empty:
