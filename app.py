@@ -73,7 +73,7 @@ if st.sidebar.button("Refresh market data"):
     st.cache_data.clear()
     st.rerun()
 
-@st.cache_data(ttl=30, show_spinner=False)
+st.cache_data(ttl=30, show_spinner=False)
 def load_markets(page_limit):
     url = BASE_URL + "/markets"
     params = {"status": "open", "limit": 1000}
