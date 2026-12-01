@@ -217,7 +217,7 @@ if st.button("Simulate paper BUY"):
                 "Simulated cost": cost
             })
             st.success("Paper trade recorded. No real Kalshi order was placed.")
-        else:
+    else:
             st.error("Not enough virtual balance for this simulated trade.")
 if st.session_state.paper_positions:
     st.dataframe(pd.DataFrame(st.session_state.paper_positions), use_container_width=True, hide_index=True)
