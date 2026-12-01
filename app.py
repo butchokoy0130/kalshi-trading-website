@@ -67,6 +67,26 @@ def private_get(endpoint, params=None):
     response.raise_for_status()
     return response.json()
 
+def private_post(endpoint, payload):
+    path = f"/trade-api/v2{endpoint}"
+    headers = signed_headers("POST", path)
+    headers["Content-Type"] = "application/json"
+
+    response = requests.post(
+        BASE_URL + endpoint,
+        headers=headers,
+        json=payload,
+        timeout=20
+    )
+
+    if response.status_code == 401:
+        raise RuntimeError("Kalshi rejected POST authentication (401).")
+    if response.status_code == 403:
+        raise RuntimeError("Kalshi denied POST permission (403).")
+
+    response.raise_for_status()
+    return response.json()
+
 st.sidebar.header("Dashboard controls")
 max_pages = st.sidebar.slider("Maximum market pages per scan", 1, 100, 25)
 if st.sidebar.button("Refresh market data"):
