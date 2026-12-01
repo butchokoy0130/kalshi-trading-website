@@ -67,7 +67,7 @@ def private_get(endpoint, params=None):
     response.raise_for_status()
     return response.json()
 
-@st.sidebar.header("Dashboard controls")
+st.sidebar.header("Dashboard controls")
 max_pages = st.sidebar.slider("Maximum market pages per scan", 1, 100, 25)
 if st.sidebar.button("Refresh market data"):
     st.cache_data.clear()
