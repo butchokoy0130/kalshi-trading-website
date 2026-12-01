@@ -240,7 +240,14 @@ else:
                 positions = private_get("/portfolio/positions", {"limit": 100})
             st.success("Authenticated read-only connection successful.")
             st.subheader("Account balance")
-            st.json(balance)
+
+            balance_amount = float(balance.get("balance_dollars", 0))
+portfolio_amount = float(balance.get("portfolio_value", 0))
+
+            col1, col2 = st.columns(2)
+
+            col1.metric("Available Balance", f"${balance_amount:.4f}")
+            col2.metric("Portfolio Value", f"${portfolio_amount:.2f}")
             st.subheader("Open positions")
             pos_rows = positions.get("market_positions", positions.get("positions", []))
             if pos_rows:
