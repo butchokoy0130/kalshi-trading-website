@@ -191,8 +191,10 @@ else:
     st.divider()
 st.subheader("Order Preview")
 st.caption("Preview only — walang order na ipapadala sa Kalshi.")
+
 if ranked.empty:
     st.info("Walang eligible market na mapagpipilian.")
+
 else:
     market_options = ranked["Ticker"].astype(str).tolist()
     market_data = ranked.set_index("Ticker").to_dict("index")
@@ -204,6 +206,7 @@ else:
             f"{market_data[ticker]['Title']} ({ticker})"
         )
     )
+
     selected_market = market_data[selected_ticker]
 
     trade_side = st.radio(
@@ -216,14 +219,7 @@ else:
         estimated_price = float(selected_market["YES Ask"])
     else:
         estimated_price = 1.0 - float(selected_market["YES Bid"])
-        limit_price = st.number_input(
-        "Limit price per contract ($)",
-        min_value=0.01,
-        max_value=0.99,
-        value=min(0.99, max(0.01, round(estimated_price, 2))),
-        step=0.01,
-        format="%.2f"
-    )
+
     limit_price = st.number_input(
         "Limit price per contract ($)",
         min_value=0.01,
@@ -232,6 +228,7 @@ else:
         step=0.01,
         format="%.2f"
     )
+
     quantity = st.number_input(
         "Number of contracts",
         min_value=1,
@@ -239,15 +236,25 @@ else:
         value=1,
         step=1
     )
+
     estimated_cost = limit_price * quantity
 
     st.write("Selected market:", selected_market["Title"])
     st.write("Ticker:", selected_ticker)
+    st.write("Position:", trade_side)
+    st.write("Limit price:", f"${limit_price:.2f}")
+    st.write("Quantity:", int(quantity))
     st.write("Estimated cost:", f"${estimated_cost:.2f}")
 
+    if limit_price <= 0 or quantity < 1:
+        st.error("Invalid order values.")
+    else:
+        st.success("Order Preview validation passed.")
+
     st.warning(
-        "Preview only. This does not place, submit, or execute a real order. "
+        "Preview only. No real order is submitted. "
         "Actual execution price may differ."
+    )
     )
 
 st.subheader("Orderbook Inspector")
