@@ -208,7 +208,7 @@ if not ranked.empty:
 entry_price = float(chosen["YES Ask"]) if paper_side == "YES" else max(0.0, 1.0 - float(chosen["YES Bid"]))
     st.caption(f"Estimated simulated entry price: ${entry_price:.3f} per contract (before fees; no real order is sent).")
 if st.button("Simulate paper BUY"):
-        cost = entry_price * int(paper_qty)
+    cost = entry_price * int(paper_qty)
     if cost <= st.session_state.paper_balance:
             st.session_state.paper_balance -= cost
             st.session_state.paper_positions.append({
