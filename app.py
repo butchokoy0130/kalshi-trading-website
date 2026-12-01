@@ -242,7 +242,7 @@ else:
             st.subheader("Account balance")
 
             balance_amount = float(balance.get("balance_dollars", 0))
-portfolio_amount = float(balance.get("portfolio_value", 0))
+            portfolio_amount = float(balance.get("portfolio_value", 0))
 
             col1, col2 = st.columns(2)
 
